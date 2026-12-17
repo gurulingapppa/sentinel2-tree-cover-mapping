@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "chamoli_mixed",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 79.47, 30.26 ], [ 79.47, 30.54 ], [ 79.19, 30.54 ], [ 79.19, 30.26 ], [ 79.47, 30.26 ] ] ] } }
+]
+}

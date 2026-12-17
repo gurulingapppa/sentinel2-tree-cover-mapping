@@ -1,0 +1,26 @@
+# Generated rasters and run outputs (can be many GB)
+outputs/
+*.tif
+*.tif.aux.xml
+*.npy
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credentials: never commit
+.env
+*.pem
+*.key
+*credentials*.json
+service-account*.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "kodagu_west",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 75.645488333333347, 12.242385 ], [ 75.645488333333347, 12.522385 ], [ 75.365488333333346, 12.522385 ], [ 75.365488333333346, 12.242385 ], [ 75.645488333333347, 12.242385 ] ] ] } }
+]
+}

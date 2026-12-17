@@ -1,0 +1,33 @@
+TREE COVER ACCURACY REPORT
+AOI: aois/hisar_mixed.geojson
+Year: 2025   Mode: local   Sample: 300 points (stratified by predicted class)
+Reference: ESA WorldCover v200 (independent) + Dynamic World argmax (consistency check only -- not independent)
+======================================================================
+
+--- Accuracy vs ESA WorldCover (independent reference) ---
+Overall Accuracy   : 0.7967
+Cohen's Kappa       : 0.5933
+Tree-class IoU      : 0.6164
+
+Confusion matrix (rows=reference, cols=predicted):
+                 Pred: Non-tree   Pred: Tree
+Ref: Non-tree             141           52
+Ref: Tree                   9           98
+
+Per-class (Producer's = recall, User's = precision):
+  Non-tree  -- User's: 0.9400  Producer's: 0.7306  F1: 0.8222  n=193
+  Tree      -- User's: 0.6533  Producer's: 0.9159  F1: 0.7626  n=107
+
+--- Accuracy vs Dynamic World argmax (NOT independent -- consistency check) ---
+Overall Accuracy   : 0.7000
+Cohen's Kappa       : 0.4000
+Tree-class IoU      : 0.4000
+
+Confusion matrix (rows=reference, cols=predicted):
+                 Pred: Non-tree   Pred: Tree
+Ref: Non-tree             150           90
+Ref: Tree                   0           60
+
+Per-class (Producer's = recall, User's = precision):
+  Non-tree  -- User's: 1.0000  Producer's: 0.6250  F1: 0.7692  n=240
+  Tree      -- User's: 0.4000  Producer's: 1.0000  F1: 0.5714  n=60

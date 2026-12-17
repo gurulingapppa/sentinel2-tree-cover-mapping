@@ -1,0 +1,33 @@
+TREE COVER ACCURACY REPORT
+AOI: aois/kodagu_west.geojson
+Year: 2025   Mode: local   Sample: 300 points (stratified by predicted class)
+Reference: ESA WorldCover v200 (independent) + Dynamic World argmax (consistency check only -- not independent)
+======================================================================
+
+--- Accuracy vs ESA WorldCover (independent reference) ---
+Overall Accuracy   : 0.7300
+Cohen's Kappa       : 0.4600
+Tree-class IoU      : 0.6494
+
+Confusion matrix (rows=reference, cols=predicted):
+                 Pred: Non-tree   Pred: Tree
+Ref: Non-tree              69            0
+Ref: Tree                  81          150
+
+Per-class (Producer's = recall, User's = precision):
+  Non-tree  -- User's: 0.4600  Producer's: 1.0000  F1: 0.6301  n=69
+  Tree      -- User's: 1.0000  Producer's: 0.6494  F1: 0.7874  n=231
+
+--- Accuracy vs Dynamic World argmax (NOT independent -- consistency check) ---
+Overall Accuracy   : 0.8133
+Cohen's Kappa       : 0.6267
+Tree-class IoU      : 0.7282
+
+Confusion matrix (rows=reference, cols=predicted):
+                 Pred: Non-tree   Pred: Tree
+Ref: Non-tree              94            0
+Ref: Tree                  56          150
+
+Per-class (Producer's = recall, User's = precision):
+  Non-tree  -- User's: 0.6267  Producer's: 1.0000  F1: 0.7705  n=94
+  Tree      -- User's: 1.0000  Producer's: 0.7282  F1: 0.8427  n=206

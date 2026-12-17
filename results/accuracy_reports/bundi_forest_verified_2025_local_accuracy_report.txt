@@ -1,0 +1,33 @@
+TREE COVER ACCURACY REPORT
+AOI: aois/bundi_forest_verified.geojson
+Year: 2025   Mode: local   Sample: 300 points (stratified by predicted class)
+Reference: ESA WorldCover v200 (independent) + Dynamic World argmax (consistency check only -- not independent)
+======================================================================
+
+--- Accuracy vs ESA WorldCover (independent reference) ---
+Overall Accuracy   : 0.7433
+Cohen's Kappa       : 0.4867
+Tree-class IoU      : 0.5549
+
+Confusion matrix (rows=reference, cols=predicted):
+                 Pred: Non-tree   Pred: Tree
+Ref: Non-tree             127           54
+Ref: Tree                  23           96
+
+Per-class (Producer's = recall, User's = precision):
+  Non-tree  -- User's: 0.8467  Producer's: 0.7017  F1: 0.7674  n=181
+  Tree      -- User's: 0.6400  Producer's: 0.8067  F1: 0.7138  n=119
+
+--- Accuracy vs Dynamic World argmax (NOT independent -- consistency check) ---
+Overall Accuracy   : 0.7000
+Cohen's Kappa       : 0.4000
+Tree-class IoU      : 0.4410
+
+Confusion matrix (rows=reference, cols=predicted):
+                 Pred: Non-tree   Pred: Tree
+Ref: Non-tree             139           79
+Ref: Tree                  11           71
+
+Per-class (Producer's = recall, User's = precision):
+  Non-tree  -- User's: 0.9267  Producer's: 0.6376  F1: 0.7554  n=218
+  Tree      -- User's: 0.4733  Producer's: 0.8659  F1: 0.6121  n=82
