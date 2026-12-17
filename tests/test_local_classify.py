@@ -75,6 +75,16 @@ def test_fill_and_smooth_fills_cloud_gaps_and_keeps_empty_pixels_null():
     assert np.abs(filled[:, 0, 0] - _forest_curve()).max() < 0.1
 
 
+def test_fill_and_smooth_without_smoothing_returns_writable_array():
+    # Regression: pandas 3 returns read-only arrays from interpolate();
+    # the no-smoothing path used to fail when writing NaN back.
+    stack = _stack([[_forest_curve(), _forest_curve()]])
+    stack[:, 0, 1] = np.nan
+    filled = fill_and_smooth(stack, rolling_window=1, gaussian_sigma=0)
+    assert np.isnan(filled[:, 0, 1]).all()
+    np.testing.assert_allclose(filled[:, 0, 0], _forest_curve(), atol=1e-6)
+
+
 def test_persistence_features_separate_forest_from_crop():
     stack = _stack([[_forest_curve(), _crop_curve()]])
     ndvi_min, ndvi_max, ndvi_amp = compute_persistence_features(stack)

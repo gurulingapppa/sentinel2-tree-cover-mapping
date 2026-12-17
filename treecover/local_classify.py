@@ -46,7 +46,7 @@ def fill_and_smooth(stack, rolling_window=3, gaussian_sigma=1.0):
     all_nan_cols = np.all(np.isnan(flat), axis=0)
 
     df = pd.DataFrame(flat)
-    filled = df.interpolate(method="linear", axis=0, limit_direction="both").values
+    filled = df.interpolate(method="linear", axis=0, limit_direction="both").to_numpy(copy=True)
 
     if rolling_window and rolling_window > 1:
         filled = uniform_filter1d(filled, size=rolling_window, axis=0, mode="nearest")
